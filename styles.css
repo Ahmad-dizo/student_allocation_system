@@ -1,0 +1,81 @@
+/* Mitindo ya msingi ya Stream Allocation System. */
+
+/* Muonekano wa reports zinazofunguliwa kama Excel au kuchapishwa kuwa PDF. */
+body {
+    font-family: Arial, sans-serif;
+    color: #0f172a;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+th, td {
+    border: 1px solid #cbd5e1;
+    padding: 6px;
+    text-align: left;
+}
+
+th {
+    background: #e2e8f0;
+}
+
+.summary {
+    margin: 12px 0;
+    font-weight: bold;
+}
+
+@media print {
+    button {
+        display: none;
+    }
+}
+
+/* Animations na mpangilio wa madirisha ya ujumbe na uthibitisho. */
+#custom-modal,
+#custom-confirm {
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+#custom-modal .bg-black\/50,
+#custom-confirm .bg-black\/50 {
+    animation: backdropFadeIn 0.2s ease-out;
+}
+
+#custom-confirm .flex.items-start.gap-3 > div {
+    display: none;
+}
+
+@keyframes backdropFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 0.5;
+    }
+}
+
+/* Animation ya alama inayozunguka wakati mfumo unaprocess allocation. */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}

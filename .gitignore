@@ -1,0 +1,16 @@
+# Siri na mipangilio ya mazingira ya kila server
+.env
+
+# Matokeo ya wanafunzi hayapaswi kuhifadhiwa kwenye repository
+*.xlsx
+*.xls
+*.csv
+
+# Faili za muda za mfumo na editor
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
