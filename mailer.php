@@ -19,9 +19,50 @@ function smtpCommand($socket, $command, $expected) {
     return smtpRead($socket, $expected);
 }
 
-// Tuma email ya mfumo kupitia SMTP iliyowekwa kwenye faili la .env.
+// Tuma transactional email kupitia Brevo API. HTTPS (port 443) inafanya kazi
+// kwenye Render Free, tofauti na SMTP ports zinazozuiwa na Render.
+function sendBrevoEmail($to, $subject, $html) {
+    $apiKey = trim((string)getenv('BREVO_API_KEY'));
+    $fromEmail = trim((string)getenv('BREVO_SENDER_EMAIL'));
+    $fromName = trim((string)(getenv('BREVO_SENDER_NAME') ?: 'Student Allocation System'));
+
+    if ($apiKey === '' || $fromEmail === '') {
+        return false;
+    }
+
+    $payload = json_encode([
+        'sender' => ['name' => $fromName, 'email' => $fromEmail],
+        'to' => [['email' => $to]],
+        'subject' => $subject,
+        'htmlContent' => $html,
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+    $context = stream_context_create([
+        'http' => [
+            'method' => 'POST',
+            'header' => "Content-Type: application/json\r\nAccept: application/json\r\napi-key: $apiKey\r\n",
+            'content' => $payload,
+            'ignore_errors' => true,
+            'timeout' => 20,
+        ],
+    ]);
+    $response = @file_get_contents('https://api.brevo.com/v3/smtp/email', false, $context);
+    $statusLine = $http_response_header[0] ?? '';
+
+    if (!preg_match('/\\s201\\s/', $statusLine)) {
+        error_log('Brevo email failed: ' . $statusLine . ' ' . (string)$response);
+        return false;
+    }
+    return true;
+}
+
+// Tuma email ya mfumo kupitia Brevo API kwenye Render, au SMTP ya .env locally.
 function sendSystemEmail($to, $subject, $html) {
     global $ENV_CONFIG;
+    if (getenv('BREVO_API_KEY') !== false) {
+        return sendBrevoEmail($to, $subject, $html);
+    }
+
     $host = trim($ENV_CONFIG['SMTP_HOST'] ?? '');
     $port = (int)($ENV_CONFIG['SMTP_PORT'] ?? 587);
     $user = trim($ENV_CONFIG['SMTP_USERNAME'] ?? '');
