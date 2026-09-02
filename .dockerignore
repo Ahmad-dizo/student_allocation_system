@@ -1,0 +1,7 @@
+.git
+.env
+tid.txt
+*.log
+*.tmp
+.idea
+.vscode

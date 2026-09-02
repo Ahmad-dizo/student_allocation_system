@@ -1,5 +1,6 @@
 # Siri na mipangilio ya mazingira ya kila server
 .env
+tid.txt
 
 # Matokeo ya wanafunzi hayapaswi kuhifadhiwa kwenye repository
 *.xlsx
@@ -13,4 +14,3 @@
 Thumbs.db
 .idea/
 .vscode/
-
