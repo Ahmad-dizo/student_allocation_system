@@ -257,14 +257,27 @@ function displayGrade($grade, $division) {
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen">
     <header class="bg-slate-900 text-white">
-        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-            <div>
-                <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Academic Portal</p>
-                <h1 class="text-xl font-bold">Stream Allocation System</h1>
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-slate-800 p-2.5 rounded-xl border border-slate-700 text-2xl shadow-inner">
+                    🎓
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">
+                            <?php echo isSuperAdmin() ? 'Administrator Portal' : 'Academic Officer Portal'; ?>
+                        </p>
+                        <?php if (isSuperAdmin()): ?>
+                            <span class="px-2 py-0.5 text-[10px] font-black bg-amber-400 text-slate-950 rounded uppercase tracking-wider">Super Admin</span>
+                        <?php else: ?>
+                            <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-800 text-slate-300 rounded uppercase tracking-wider border border-slate-700">Academic Officer</span>
+                        <?php endif; ?>
+                    </div>
+                    <h1 class="text-lg font-extrabold text-white">Welcome, <?php echo htmlspecialchars($_SESSION['user_name'] ?? 'User'); ?>!</h1>
+                </div>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center flex-wrap gap-2">
                 <?php if (isSuperAdmin()): ?>
                     <a href="?users=1" class="text-xs bg-amber-400 text-slate-950 hover:bg-amber-300 px-3 py-2 rounded font-bold">Manage Users</a>
                 <?php endif; ?>
@@ -276,6 +289,32 @@ function displayGrade($grade, $division) {
     </header>
 
     <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+        <!-- Welcome User Section -->
+        <div class="bg-white border border-slate-200 rounded-lg p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-xl bg-slate-900 text-white font-bold text-xl flex items-center justify-center border border-slate-700 shadow-inner">
+                    👋
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 class="text-lg font-bold text-slate-900">Welcome, <?php echo htmlspecialchars($_SESSION['user_name'] ?? 'User'); ?>!</h2>
+                        <?php if (isSuperAdmin()): ?>
+                            <span class="px-2.5 py-0.5 text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 rounded-full flex items-center gap-1">👑 Super Admin</span>
+                        <?php else: ?>
+                            <span class="px-2.5 py-0.5 text-xs font-bold bg-blue-100 text-blue-900 border border-blue-200 rounded-full flex items-center gap-1">👤 Academic Officer</span>
+                        <?php endif; ?>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        <?php echo isSuperAdmin() ? 'Administrator Portal • Full system access & user management enabled.' : 'Academic Officer Portal • Stream allocation engine ready.'; ?>
+                    </p>
+                </div>
+            </div>
+            <div class="text-xs text-slate-600 bg-slate-50 px-3.5 py-2 rounded-lg border border-slate-200 flex items-center gap-2 font-medium w-max">
+                <span>Account Role:</span>
+                <strong class="text-slate-900"><?php echo isSuperAdmin() ? 'Super Admin / Administrator' : 'Academic Officer'; ?></strong>
+            </div>
+        </div>
+
         <?php if ($flash): ?>
             <?php $flashClasses = ['success' => 'bg-emerald-50 border-emerald-200 text-emerald-800', 'warning' => 'bg-amber-50 border-amber-200 text-amber-800', 'error' => 'bg-red-50 border-red-200 text-red-800']; ?>
             <div class="border rounded p-3 text-sm font-medium <?php echo $flashClasses[$flash['type']] ?? $flashClasses['success']; ?>">

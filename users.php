@@ -134,8 +134,19 @@ $users = $pdo->query("SELECT u.*, creator.full_name AS creator_name FROM users u
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen">
     <header class="bg-slate-900 text-white">
-        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
-            <div><p class="text-xs uppercase text-slate-400 font-bold">Administration</p><h1 class="text-xl font-bold">User Management</h1></div>
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-slate-800 p-2.5 rounded-xl border border-slate-700 text-2xl shadow-inner">
+                    👑
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Administration</p>
+                        <span class="px-2 py-0.5 text-[10px] font-black bg-amber-400 text-slate-950 rounded uppercase tracking-wider">Super Admin</span>
+                    </div>
+                    <h1 class="text-lg font-extrabold text-white">Welcome, <?php echo htmlspecialchars($_SESSION['user_name'] ?? 'Super Admin'); ?>!</h1>
+                </div>
+            </div>
             <div class="flex items-center gap-2">
                 <a href="index.php" class="text-xs bg-white text-slate-900 px-3 py-2 rounded font-bold">Back to Allocation</a>
                 <a href="index.php?logout=1" onclick="event.preventDefault(); showConfirm('Are you sure you want to log out of the system?', () => window.location.href='index.php?logout=1', 'Log Out')" class="text-xs bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded font-bold">Logout</a>
@@ -143,6 +154,27 @@ $users = $pdo->query("SELECT u.*, creator.full_name AS creator_name FROM users u
         </div>
     </header>
     <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+        <!-- Welcome Administrator Section -->
+        <div class="bg-white border border-slate-200 rounded-lg p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-xl bg-slate-900 text-white font-bold text-xl flex items-center justify-center border border-slate-700 shadow-inner">
+                    👑
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 class="text-lg font-bold text-slate-900">Welcome, <?php echo htmlspecialchars($_SESSION['user_name'] ?? 'Super Admin'); ?>!</h2>
+                        <span class="px-2.5 py-0.5 text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 rounded-full flex items-center gap-1">👑 Super Admin</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        Administrator Portal • Create academic officer accounts, block/unblock users, or transfer ownership.
+                    </p>
+                </div>
+            </div>
+            <div class="text-xs text-slate-600 bg-slate-50 px-3.5 py-2 rounded-lg border border-slate-200 flex items-center gap-2 font-medium w-max">
+                <span>Access Level:</span>
+                <strong class="text-slate-900">Super Admin / Administrator</strong>
+            </div>
+        </div>
         <?php if ($flash): $classes = ['success'=>'bg-emerald-50 border-emerald-200 text-emerald-800','warning'=>'bg-amber-50 border-amber-200 text-amber-800','error'=>'bg-red-50 border-red-200 text-red-800']; ?>
             <div class="border rounded p-3 text-sm font-medium <?php echo $classes[$flash['type']] ?? $classes['success']; ?>"><?php echo htmlspecialchars($flash['message']); ?></div>
         <?php endif; ?>
